@@ -4,12 +4,395 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>프로모션 안내</title>
+<title>하이브리드형 공부폰 사용설명서</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#18212b;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}main{min-height:100svh;display:grid;place-items:center;padding:32px 20px}.notice{width:min(100%,480px);background:#fff;border:1px solid #e5e8ec;border-radius:24px;padding:48px 28px;text-align:center;box-shadow:0 12px 40px #132a4510}.mark{margin:0 auto 24px;display:grid;place-items:center;width:56px;height:56px;background:#e9f1ff;color:#3268df;border-radius:18px;font-size:30px;font-weight:700}h1{font-size:clamp(24px,6vw,32px);line-height:1.3;letter-spacing:-.04em;margin:0 0 16px}p{font-size:16px;line-height:1.7;color:#667180;margin:0;word-break:keep-all}
+    html, body { margin: 0; background: #fff; }
+    .hybrid-guide-pending { display: none; text-align: center; padding: 60px 20px; font: 16px/1.6 system-ui, sans-serif; color: #555; }
+    .hybrid-guide-viewer.is-missing > img, .hybrid-guide-viewer.is-missing .hybrid-guide-tabs, .hybrid-guide-viewer.is-missing .hybrid-guide-member-tabs { visibility: hidden; position: absolute; }
+    .hybrid-guide-viewer.is-missing .hybrid-guide-pending { display: block; }
+    .hybrid-guide,
+    .hybrid-guide * {
+        box-sizing: border-box;
+    }
+
+    .hybrid-guide {
+        width: 100%;
+        min-width: 0;
+        padding: 40px 20px 80px;
+        background: #ffffff;
+    }
+
+    .hybrid-guide-inner {
+        width: 100%;
+        max-width: 750px;
+        margin: 0 auto;
+    }
+
+    .hybrid-guide-viewer {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+    .hybrid-guide-viewer > img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        vertical-align: top;
+    }
+
+    .hybrid-guide-tabs {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 7%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .hybrid-guide-tab {
+        position: absolute;
+        right: 0;
+        display: block;
+        width: 100%;
+        height: 11.9%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        appearance: none;
+        -webkit-appearance: none;
+        cursor: pointer;
+        pointer-events: auto;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .hybrid-guide-tab:nth-child(1) {
+        top: 2.8%;
+    }
+
+    .hybrid-guide-tab:nth-child(2) {
+        top: 14.8%;
+    }
+
+    .hybrid-guide-tab:nth-child(3) {
+        top: 26.8%;
+    }
+
+    .hybrid-guide-tab:nth-child(4) {
+        top: 38.8%;
+    }
+
+    .hybrid-guide-tab:nth-child(5) {
+        top: 50.8%;
+    }
+
+    .hybrid-guide-tab:nth-child(6) {
+        top: 62.8%;
+    }
+
+    .hybrid-guide-tab:nth-child(7) {
+        top: 74.8%;
+    }
+
+    .hybrid-guide-member-tabs {
+        position: absolute;
+        top: 6.1%;
+        left: 70.8%;
+        width: 12.8%;
+        height: 6%;
+        z-index: 3;
+        display: none;
+        pointer-events: none;
+    }
+
+    .hybrid-guide-member-tabs.is-visible {
+        display: block;
+    }
+
+    .hybrid-guide-member-tab {
+        position: absolute;
+        left: 0;
+        display: block;
+        width: 100%;
+        height: 50%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        appearance: none;
+        -webkit-appearance: none;
+        cursor: pointer;
+        pointer-events: auto;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .hybrid-guide-member-tab[data-member="parent"] {
+        top: 0;
+    }
+
+    .hybrid-guide-member-tab[data-member="child"] {
+        top: 50%;
+    }
+
+    .hybrid-guide-tab:focus-visible,
+    .hybrid-guide-member-tab:focus-visible {
+        outline: 2px solid #111111;
+        outline-offset: -2px;
+    }
+
+    @media screen and (max-width: 767px) {
+        .hybrid-guide {
+            padding: 12px 0 35px;
+        }
+
+        .hybrid-guide-inner {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .hybrid-guide-viewer {
+            width: 100%;
+        }
+
+        .hybrid-guide-viewer > img {
+            width: 100%;
+            height: auto;
+        }
+    }
 </style>
 </head>
 <body>
-<main><section class="notice" aria-labelledby="title"><div class="mark" aria-hidden="true">✓</div><h1 id="title">프로모션 안내</h1><p>현재 안내 페이지를 준비 중입니다.</p></section></main>
+
+<div class="hybrid-guide" id="hybridGuide">
+    <div class="hybrid-guide-inner">
+        <div class="hybrid-guide-viewer" id="hybridGuideViewer">
+
+            <img
+                src="hybrid-guide-01-setup.png"
+                alt="하이브리드형 공부폰 기본설정 사용설명서"
+                id="hybridGuideImage"
+                width="750"
+                height="953"
+            />
+
+            <p class="hybrid-guide-pending" role="status">현재 안내 페이지를 준비 중입니다.</p>
+            <div class="hybrid-guide-tabs" role="tablist" aria-label="하이브리드형 공부폰 사용설명서 메뉴">
+
+                <button type="button" class="hybrid-guide-tab"
+                    role="tab" aria-label="기본설정"
+                    aria-selected="true" data-guide="1"></button>
+
+                <button type="button" class="hybrid-guide-tab"
+                    role="tab" aria-label="회원가입"
+                    aria-selected="false" data-guide="2"></button>
+
+                <button type="button" class="hybrid-guide-tab"
+                    role="tab" aria-label="자녀추가"
+                    aria-selected="false" data-guide="3"></button>
+
+                <button type="button" class="hybrid-guide-tab"
+                    role="tab" aria-label="앱설정"
+                    aria-selected="false" data-guide="4"></button>
+
+                <button type="button" class="hybrid-guide-tab"
+                    role="tab" aria-label="오디야 플러스"
+                    aria-selected="false" data-guide="5"></button>
+
+                <button type="button" class="hybrid-guide-tab"
+                    role="tab" aria-label="안내사항"
+                    aria-selected="false" data-guide="6"></button>
+
+                <button type="button" class="hybrid-guide-tab"
+                    role="tab" aria-label="Q&A"
+                    aria-selected="false" data-guide="7"></button>
+
+            </div>
+
+            <div class="hybrid-guide-member-tabs"
+                id="hybridGuideMemberTabs"
+                role="group"
+                aria-label="회원가입 대상 선택">
+
+                <button type="button"
+                    class="hybrid-guide-member-tab"
+                    aria-label="보호자용 회원가입"
+                    aria-pressed="true"
+                    data-member="parent"></button>
+
+                <button type="button"
+                    class="hybrid-guide-member-tab"
+                    aria-label="자녀용 회원가입"
+                    aria-pressed="false"
+                    data-member="child"></button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        'use strict';
+
+        function initHybridGuide() {
+            var guide = document.getElementById('hybridGuide');
+            var image = document.getElementById('hybridGuideImage');
+            var memberTabs = document.getElementById('hybridGuideMemberTabs');
+
+            if (!guide || !image || !memberTabs) {
+                return;
+            }
+
+            var tabs = guide.querySelectorAll('.hybrid-guide-tab');
+            var memberButtons = guide.querySelectorAll('.hybrid-guide-member-tab');
+
+            var guides = [
+                {
+                    src: 'hybrid-guide-01-setup.png',
+                    alt: '하이브리드형 공부폰 기본설정 사용설명서'
+                },
+                {
+                    src: 'hybrid-guide-02-parent.png',
+                    alt: '하이브리드형 공부폰 보호자용 회원가입 방법'
+                },
+                {
+                    src: 'hybrid-guide-03-addchild.png',
+                    alt: '하이브리드형 공부폰 자녀추가 방법'
+                },
+                {
+                    src: 'hybrid-guide-04-settings.png',
+                    alt: '하이브리드형 공부폰 앱설정 방법'
+                },
+                {
+                    src: 'hybrid-guide-05-odiya.png',
+                    alt: '하이브리드형 공부폰 오디야 플러스 사용법'
+                },
+                {
+                    src: 'hybrid-guide-06-notice.png',
+                    alt: '하이브리드형 공부폰 안내사항'
+                },
+                {
+                    src: 'hybrid-guide-07-faq.png',
+                    alt: '하이브리드형 공부폰 자주 묻는 질문'
+                }
+            ];
+
+            var memberGuides = {
+                parent: {
+                    src: 'hybrid-guide-02-parent.png',
+                    alt: '하이브리드형 공부폰 보호자용 회원가입 방법'
+                },
+                child: {
+                    src: 'hybrid-guide-02-child.png',
+                    alt: '하이브리드형 공부폰 자녀용 회원가입 방법'
+                }
+            };
+
+            var viewer = document.getElementById('hybridGuideViewer');
+            image.addEventListener('error', function () { viewer.classList.add('is-missing'); });
+            image.addEventListener('load', function () { viewer.classList.remove('is-missing'); });
+            if (image.complete && !image.naturalWidth) viewer.classList.add('is-missing');
+
+            var currentGuide = 0;
+            var currentMember = 'parent';
+
+            function preloadImage(src) {
+                var preload = new Image();
+                preload.src = src;
+            }
+
+            guides.forEach(function (item) {
+                preloadImage(item.src);
+            });
+
+            preloadImage(memberGuides.child.src);
+
+            function updateImage(item) {
+                image.src = item.src;
+                image.alt = item.alt;
+            }
+
+            function updateMemberButtons() {
+                memberButtons.forEach(function (button) {
+                    var selected = button.getAttribute('data-member') === currentMember;
+
+                    button.setAttribute(
+                        'aria-pressed',
+                        String(selected)
+                    );
+                });
+            }
+
+            function changeMember(member) {
+                if (!memberGuides[member]) {
+                    return;
+                }
+
+                if (currentGuide !== 1) {
+                    return;
+                }
+
+                currentMember = member;
+
+                updateImage(memberGuides[member]);
+                updateMemberButtons();
+            }
+
+            function changeGuide(index) {
+                if (index < 0 || index >= guides.length) {
+                    return;
+                }
+
+                currentGuide = index;
+
+                if (index === 1) {
+                    memberTabs.classList.add('is-visible');
+                    updateImage(memberGuides[currentMember]);
+                    updateMemberButtons();
+                } else {
+                    memberTabs.classList.remove('is-visible');
+                    updateImage(guides[index]);
+                }
+
+                tabs.forEach(function (tab, tabIndex) {
+                    tab.setAttribute(
+                        'aria-selected',
+                        String(tabIndex === index)
+                    );
+                });
+            }
+
+            tabs.forEach(function (tab, index) {
+                tab.addEventListener('click', function () {
+                    changeGuide(index);
+                });
+            });
+
+            memberButtons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    changeMember(button.getAttribute('data-member'));
+                });
+            });
+
+            changeGuide(0);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initHybridGuide);
+        } else {
+            initHybridGuide();
+        }
+    })();
+</script>
+
 </body>
 </html>
