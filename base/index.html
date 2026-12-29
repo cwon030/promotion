@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>기본형 공부폰 사용설명서</title>
+<style>
+    html, body { margin: 0; background: #ffffff; }
+    .base-guide, .base-guide * { box-sizing: border-box; }
+    .base-guide {
+        width: 100%;
+        min-width: 0;
+        padding: 40px 20px 80px;
+        background: #ffffff;
+    }
+    .base-guide-inner {
+        width: 100%;
+        max-width: 750px;
+        margin: 0 auto;
+    }
+    .base-guide-viewer {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        background: #ffffff;
+    }
+    .base-guide-viewer > img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        vertical-align: top;
+    }
+    .base-guide-tabs {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 7%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+    }
+    .base-guide-tab {
+        position: absolute;
+        right: 0;
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        appearance: none;
+        -webkit-appearance: none;
+        cursor: pointer;
+        pointer-events: auto;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .base-guide-tab:nth-child(1) {
+        top: 4.1%;
+        height: 15.2%;
+    }
+    .base-guide-tab:nth-child(2) {
+        top: 19.2%;
+        height: 14.8%;
+    }
+    .base-guide-tab:focus-visible {
+        outline: 2px solid #111111;
+        outline-offset: -2px;
+    }
+    .base-guide-pending {
+        display: none;
+        text-align: center;
+        padding: 60px 20px;
+        font: 16px/1.6 system-ui, sans-serif;
+        color: #555;
+    }
+    .base-guide-viewer.is-missing > img,
+    .base-guide-viewer.is-missing .base-guide-tabs {
+        visibility: hidden;
+        position: absolute;
+    }
+    .base-guide-viewer.is-missing .base-guide-pending { display: block; }
+    @media screen and (max-width: 767px) {
+        .base-guide { padding: 12px 0 35px; }
+        .base-guide-inner { width: 100%; max-width: 100%; }
+        .base-guide-viewer { width: 100%; }
+        .base-guide-viewer > img { width: 100%; height: auto; }
+    }
+</style>
+</head>
+<body>
+<div class="base-guide" id="baseGuide">
+    <div class="base-guide-inner">
+        <div class="base-guide-viewer" id="baseGuideViewer">
+            <img
+                src="./img/base-guide-01-setup.png"
+                alt="기본형 공부폰 기기설정 사용설명서"
+                id="baseGuideImage"
+                width="750"
+                height="963"
+            />
+            <p class="base-guide-pending" role="status">현재 안내 페이지를 준비 중입니다.</p>
+            <div class="base-guide-tabs"
+                role="tablist"
+                aria-label="기본형 공부폰 사용설명서 메뉴">
+                <button type="button"
+                    class="base-guide-tab"
+                    role="tab"
+                    aria-label="기기설정"
+                    aria-selected="true"
+                    data-guide="1"></button>
+                <button type="button"
+                    class="base-guide-tab"
+                    role="tab"
+                    aria-label="안내사항"
+                    aria-selected="false"
+                    data-guide="2"></button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (function () {
+        'use strict';
+        function initBaseGuide() {
+            var guide = document.getElementById('baseGuide');
+            var image = document.getElementById('baseGuideImage');
+            var viewer = document.getElementById('baseGuideViewer');
+            if (!guide || !image || !viewer) return;
+            var tabs = guide.querySelectorAll('.base-guide-tab');
+            var guides = [
+                {
+                    src: './img/base-guide-01-setup.png',
+                    alt: '기본형 공부폰 기기설정 사용설명서'
+                },
+                {
+                    src: './img/base-guide-02-setup.png',
+                    alt: '기본형 공부폰 안내사항'
+                }
+            ];
+            image.addEventListener('error', function () {
+                viewer.classList.add('is-missing');
+            });
+            image.addEventListener('load', function () {
+                viewer.classList.remove('is-missing');
+            });
+            if (image.complete && !image.naturalWidth) viewer.classList.add('is-missing');
+            function preloadImage(src) {
+                var preload = new Image();
+                preload.src = src;
+            }
+            guides.forEach(function (item) {
+                preloadImage(item.src);
+            });
+            function updateImage(item) {
+                image.src = item.src;
+                image.alt = item.alt;
+            }
+            function changeGuide(index) {
+                if (index < 0 || index >= guides.length) return;
+                updateImage(guides[index]);
+                tabs.forEach(function (tab, tabIndex) {
+                    tab.setAttribute('aria-selected', String(tabIndex === index));
+                });
+            }
+            tabs.forEach(function (tab, index) {
+                tab.addEventListener('click', function () {
+                    changeGuide(index);
+                });
+            });
+            changeGuide(0);
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initBaseGuide);
+        } else {
+            initBaseGuide();
+        }
+    })();
+</script>
+</body>
+</html>
